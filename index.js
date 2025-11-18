@@ -20,7 +20,7 @@ app.get("/alunos", async (req, res) => {
 });
 
 //Rota para selecionar alunos por ra
-app.get("/aluno/:ra", async (req, res) => {
+app.get("/aluno/ra", async (req, res) => {
     const aluno = await db.selecionarAlunos(req.params.ra);
     res.json(aluno).status(200);
 });
