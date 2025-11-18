@@ -9,10 +9,18 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "description": "",
   "dependencies": {
     "dotenv": "^17.2.3",
     "express": "^5.1.0",
     "pg": "^8.16.3"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jhsribeiro/node-postgresql.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jhsribeiro/node-postgresql/issues"
+  },
+  "homepage": "https://github.com/jhsribeiro/node-postgresql#readme",
+  "description": ""
 }

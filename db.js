@@ -21,13 +21,41 @@ async function selecionarAlunos() {
     return result.rows;
 }
 
-async function selecionarAlunoPorRA(ra) {
+async function selecionarAluno(ra) {
     const pool = await connect();
     const result = await pool.query('SELECT * FROM alunos WHERE ra = $1', [ra]);
     return result.rows;
 }
 
+async function adicionarAluno(aluno) {
+    const pool = await connect();
+    const result = await pool.query(
+        'INSERT INTO alunos (nome, idade) VALUES ($1, $2)',
+        [aluno.nome, aluno.idade]
+    );
+}
+
+async function atualizarAluno(ra, aluno) {
+    const pool = await connect();
+    const result = await pool.query(
+        'UPDATE alunos SET nome=$1, idade=$2 WHERE (ra = $3);',
+        [aluno.nome, aluno.idade, ra]
+    );
+}
+
+async function excluirAluno(ra) {
+    const pool = await connect();
+    const result = await pool.query(
+        'DELETE FROM alunos WHERE ra=$1;', 
+        [ra]
+    );
+}
+
 module.exports = {
     connect,
-    selecionarAlunos
+    selecionarAlunos,
+    selecionarAluno,
+    adicionarAluno,
+    atualizarAluno,
+    excluirAluno
 };
